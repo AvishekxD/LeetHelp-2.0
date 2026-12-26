@@ -18,6 +18,8 @@ Offline features (DSA Whiteboard, Offline JS Step-Debugger, Complexity & Overflo
 
 If you choose to configure your own Google AI Studio API key and trigger an AI mode (Translate, ELI5, Dry-Run, Hints, Edge Cases, Highlight-to-Explain, Socratic Coach, Diff Dry-Run, Code Visual Trace, or Coach Sketch), LeetHelp sends only the active problem text, optional code snippet, or whiteboard snapshot directly over HTTPS from your browser to `https://generativelanguage.googleapis.com`. Requests are governed by Google's Gemini API Terms of Service.
 
+LeetHelp's use of information received from LeetCode pages adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.
+
 ## 3. Read-Only LeetCode Page Access
 - LeetHelp runs only on `https://leetcode.com/*`.
 - Its `MAIN`-world helper (`src/editor-bridge.js`) is strictly read-only and only reads the active Monaco editor buffer when you explicitly click **Grab Editor Code** (or open Code Visual Trace / Copy Discuss MD).
