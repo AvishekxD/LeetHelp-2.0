@@ -41,7 +41,7 @@
 
 ## Install Locally (Chrome Developer Mode)
 
-1. Download and extract `leethelp-v3.6.6.zip` from the [Releases](https://github.com/AvishekxD/LeetHelp/releases) page (or clone this repo).
+1. Download and extract `leethelp-v3.6.6.zip` from the [Releases](https://github.com/AvishekxD/LeetHelp-2.0/releases) page (or clone this repo).
 2. Open `chrome://extensions` in Chrome and enable **Developer mode**.
 3. Click **Load unpacked** and select the folder containing `manifest.json`.
 4. Open any problem on `https://leetcode.com/problems/*`, hard-refresh once (`Ctrl+Shift+R`), and click the **LeetHelp** toolbar icon to open the Side Panel.
@@ -77,7 +77,7 @@ Read the full [Privacy Policy](PRIVACY.md).
 
 ## Support
 
-Built by [AvishekxD](https://github.com/AvishekxD/LeetHelp). Optional voluntary support on [Ko-fi](https://ko-fi.com/avishekk_).
+Built by [AvishekxD](https://github.com/AvishekxD/LeetHelp-2.0). Optional voluntary support on [Ko-fi](https://ko-fi.com/avishekk_).
 
 ## License
 

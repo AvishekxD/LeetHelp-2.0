@@ -27,4 +27,4 @@ If you choose to configure your own Google AI Studio API key and trigger an AI m
 LeetHelp contains no analytics SDKs, no telemetry beacons, no ads, and no remote code execution.
 
 ## 5. Contact
-Questions or issues: open an issue at [github.com/AvishekxD/LeetHelp](https://github.com/AvishekxD/LeetHelp/issues).
+Questions or issues: open an issue at [github.com/AvishekxD/LeetHelp-2.0](https://github.com/AvishekxD/LeetHelp-2.0/issues).
