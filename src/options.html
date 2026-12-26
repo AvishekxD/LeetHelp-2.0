@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-lc-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeetHelp Settings</title>
+  <link rel="icon" type="image/png" href="../icons/icon48.png" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="LeetHelp" class="brand-icon" width="22" height="22" />
+        <span class="brand-name">LeetHelp</span>
+        <span class="sep">/</span>
+        <span class="brand-section">Settings</span>
+      </div>
+      <div class="topbar-right">
+        <span class="pill-tag">v3.6.6</span>
+        <a href="https://leetcode.com/problemset/" target="_blank" rel="noopener noreferrer" class="pill-link">LeetCode ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="card">
+      <div class="card-header">
+        <h2>Gemini API Key</h2>
+        <span class="muted-tag">Bring Your Own Key</span>
+      </div>
+
+      <div class="guide-box">
+        <p><strong>Free tier works out of the box</strong> (no credit card required):</p>
+        <ol>
+          <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio — API Keys ↗</a> and sign in.</li>
+          <li>Click <strong>Create API key</strong> and copy it.</li>
+          <li>Paste it below and click <strong>Validate &amp; Save</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="field">
+        <label for="apiKeyInput" class="field-label">API Key</label>
+        <div class="key-input-wrap">
+          <input
+            type="password"
+            id="apiKeyInput"
+            class="input"
+            placeholder="AIzaSy..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" id="toggleKeyBtn" class="btn-secondary">Show</button>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="saveKeyBtn" class="btn-green">Validate &amp; Save</button>
+        <button type="button" id="removeKeyBtn" class="btn-danger-ghost">Remove Key</button>
+      </div>
+
+      <div id="keyStatus" class="status-msg" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Language &amp; Reading Preferences</h2>
+        <span class="muted-tag">Auto-saved</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="languageSelect" class="field-label">Default Language Blend</label>
+          <select id="languageSelect" class="select"></select>
+        </div>
+
+        <div class="field">
+          <label for="defaultModeSelect" class="field-label">Default Mode (Click / Alt+L)</label>
+          <select id="defaultModeSelect" class="select">
+            <option value="translate">Blended Translation</option>
+            <option value="eli5">ELI5 Breakdown (No Spoilers)</option>
+            <option value="dryrun">Visual Dry-Run (Example Trace)</option>
+            <option value="hints">Progressive Hints (3 Steps)</option>
+            <option value="edgecases">Edge-Case Test Inputs</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="displayModeSelect" class="field-label">Description Layout</label>
+          <select id="displayModeSelect" class="select">
+            <option value="replace">Replace Original (1-click toggle)</option>
+            <option value="below">Show Below Original Statement</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="modelSelect" class="field-label">Gemini Model</label>
+          <select id="modelSelect" class="select"></select>
+        </div>
+      </div>
+
+      <div id="modelDesc" class="hint-text"></div>
+
+      <div class="field">
+        <label for="toneSelect" class="field-label">Mentor Tone Preset</label>
+        <select id="toneSelect" class="select"></select>
+        <div id="toneDesc" class="hint-text"></div>
+      </div>
+
+      <div class="toggle-group">
+        <label class="toggle-row">
+          <span>
+            <strong>On-Page Translate Pill</strong>
+            <small>Show the language pill beside LeetCode Hints (Alt+L shortcut always stays active).</small>
+          </span>
+          <input type="checkbox" id="optTranslatePill" class="opt-switch" />
+        </label>
+
+        <label class="toggle-row">
+          <span>
+            <strong>On-Page DSA Whiteboard Pill</strong>
+            <small>Show the Board pill beside LeetCode Hints (Alt+B shortcut always stays active).</small>
+          </span>
+          <input type="checkbox" id="optBoardPill" class="opt-switch" />
+        </label>
+
+        <label class="toggle-row">
+          <span>
+            <strong>Constraint → Complexity Decoder Pill</strong>
+            <small>Zero-API local pill estimating target Big-O from problem constraints.</small>
+          </span>
+          <input type="checkbox" id="optComplexity" class="opt-switch" />
+        </label>
+
+        <label class="toggle-row">
+          <span>
+            <strong>Highlight-to-Explain Micro-Clarifier</strong>
+            <small>Show an inline "Explain" pill when highlighting confusing phrases.</small>
+          </span>
+          <input type="checkbox" id="optHighlight" class="opt-switch" />
+        </label>
+
+        <label class="toggle-row">
+          <span>
+            <strong>Interview / Blind Practice Mode</strong>
+            <small>Hide Difficulty badges, Topics, Similar Questions, and native Hint spoilers.</small>
+          </span>
+          <input type="checkbox" id="optBlindMode" class="opt-switch" />
+        </label>
+      </div>
+
+      <div id="prefStatus" class="status-msg" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Default Whiteboard Settings</h2>
+        <span class="muted-tag">Live Sync</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="optBoardTool" class="field-label">Default Active Tool</label>
+          <select id="optBoardTool" class="select">
+            <option value="pen">Pen (Freehand Sketch)</option>
+            <option value="select">Select / Move</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="optBoardFont" class="field-label">Default Text Font</label>
+          <select id="optBoardFont" class="select">
+            <option value="mono">Monospace (Code)</option>
+            <option value="sans">Sans-Serif (Clean)</option>
+            <option value="hand">Handwritten (Sketch)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="optBoardLaser" class="field-label">Default Laser Mode</label>
+          <select id="optBoardLaser" class="select">
+            <option value="trail">Trail (Comet Ribbon)</option>
+            <option value="hold">Hold (iPad / GoodNotes Highlight)</option>
+            <option value="dot">Dot (Spotlight Pointer)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="optBoardBg" class="field-label">Default Canvas Background</label>
+          <select id="optBoardBg" class="select">
+            <option value="dots">Dot Grid</option>
+            <option value="grid">Square Graph Paper</option>
+            <option value="iso">Isometric Grid (3D DP / Trees)</option>
+            <option value="blank">Clean Blank</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toggle-group">
+        <label class="toggle-row">
+          <span>
+            <strong>Smart Alignment Guides (Magnetic Snap Lines)</strong>
+            <small>Show Figma-style alignment guides and snap edges/centers while dragging board items.</small>
+          </span>
+          <input type="checkbox" id="optBoardSmartGuides" class="opt-switch" />
+        </label>
+
+        <label class="toggle-row">
+          <span>
+            <strong>Enable Auto-Shape Draw by Default</strong>
+            <small>Automatically snap freehand Pen circles, squares, triangles, diamonds &amp; lines.</small>
+          </span>
+          <input type="checkbox" id="optBoardAutoShape" class="opt-switch" />
+        </label>
+      </div>
+
+      <div id="boardPrefStatus" class="status-msg" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Custom Pattern Tags &amp; Study Lists</h2>
+        <span id="customTagCount" class="muted-tag">0 custom</span>
+      </div>
+
+      <div class="hint-text">Add personal study lists or DSA tags (e.g. <code>Blind 75</code>, <code>NeetCode 150</code>, <code>Trie</code>, <code>Segment Tree</code>) that sync live into Side Panel Notes and Data Manager.</div>
+
+      <div class="key-input-wrap">
+        <input type="text" id="customTagInput" class="input" maxlength="28" placeholder="Add a tag or list name (e.g. Blind 75)..." />
+        <button type="button" id="addCustomTagBtn" class="btn-green">+ Add Tag</button>
+      </div>
+
+      <div id="customTagsWrap" class="dm-chips"></div>
+
+      <div class="quick-tags-bar">
+        <span class="hint-text">Quick add:</span>
+        <div id="quickTagSuggestions" class="dm-chips"></div>
+      </div>
+
+      <div id="customTagStatus" class="status-msg" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Storage Quota, Workspace Backup &amp; Privacy</h2>
+        <div class="header-btns">
+          <button type="button" id="clearCacheBtn" class="btn-secondary btn-sm">Clear Cache</button>
+          <button type="button" id="clearBoardsBtn" class="btn-secondary btn-sm">Clear Boards</button>
+          <button type="button" id="clearNotesBtn" class="btn-secondary btn-sm">Clear Notes</button>
+        </div>
+      </div>
+
+      <div id="storageWarnBanner" class="storage-warn-banner" hidden>
+        <div class="storage-warn-copy">
+          <strong id="storageWarnTitle">⚠ Storage Above 5 MB</strong>
+          <span id="storageWarnDesc">Your local storage is getting full. Clear old boards or delete embedded images from boards (keeps all your drawings &amp; templates).</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="warnDeleteImagesBtn" class="btn-secondary btn-sm">Delete Board Images Only</button>
+          <button type="button" id="warnScrollBoardsBtn" class="btn-secondary btn-sm">Manage Boards ↓</button>
+        </div>
+      </div>
+
+      <div class="cache-block">
+        <div class="quota-head">
+          <div id="cacheCountLabel" class="cache-title">0 / 500 cached · 0 notes · 0 boards</div>
+          <span id="quotaUsageLabel" class="quota-pill">0 KB / 10 MB</span>
+        </div>
+        <div class="hint-text">Breakdown of Chrome's 10 MB local storage across Whiteboards (including images), Question Cache, and Notes.</div>
+        <div class="progress-track quota-track" title="Storage breakdown">
+          <div id="quotaSegBoards" class="quota-seg quota-boards"></div>
+          <div id="quotaSegCache" class="quota-seg quota-cache"></div>
+          <div id="quotaSegNotes" class="quota-seg quota-notes"></div>
+        </div>
+        <div class="quota-legend">
+          <span><i class="q-dot q-boards"></i> Boards: <strong id="quotaBoardsBytes">0 KB</strong></span>
+          <span><i class="q-dot q-cache"></i> Cache: <strong id="quotaCacheBytes">0 KB</strong></span>
+          <span><i class="q-dot q-notes"></i> Notes: <strong id="quotaNotesBytes">0 KB</strong></span>
+        </div>
+        <div class="progress-track" style="display:none;"><div id="cacheProgressFill" class="progress-fill"></div></div>
+      </div>
+
+      <div class="backup-row">
+        <button type="button" id="exportWorkspaceBtn" class="btn-green btn-sm">Export Full Workspace (.json)</button>
+        <button type="button" id="exportNotesBtn" class="btn-secondary btn-sm">Export Notes Only (.json)</button>
+        <select id="importModeSelect" class="select select-compact" title="Import mode: Merge keeps existing data; Replace overwrites">
+          <option value="merge">Import: Merge</option>
+          <option value="replace">Import: Replace</option>
+        </select>
+        <button type="button" id="importNotesBtn" class="btn-secondary btn-sm">Import Backup (.json)</button>
+        <button type="button" id="compressBoardsBtn" class="btn-secondary btn-sm" title="Re-compress large embedded images inside saved whiteboards to reclaim Chrome storage quota">Compress Large Boards</button>
+        <button type="button" id="deleteBoardImagesBtn" class="btn-danger-ghost btn-sm" title="Delete ONLY embedded images across all boards — preserves every drawing, array, tree, pointer, caption & note">Delete Board Images Only</button>
+        <input type="file" id="importFileInput" accept="application/json,.json" hidden />
+      </div>
+
+      <div id="backupStatus" class="status-msg" role="status" aria-live="polite"></div>
+
+      <ul class="privacy-list">
+        <li><strong>Local-only storage:</strong> Your Gemini API key, cache, and personal study notes stay strictly in <code>chrome.storage.local</code> on this device—never synced or sent to developer servers.</li>
+        <li><strong>Direct HTTPS connection:</strong> AI requests go directly from your browser to <code>generativelanguage.googleapis.com</code> with automatic fallback to Flash-Lite on 429 limits.</li>
+        <li><strong>Zero tracking:</strong> No analytics, no ads, and zero access to your LeetCode login cookies.</li>
+      </ul>
+    </section>
+
+    <!-- NEW v3.6.1 DATA MANAGER: FIND, EDIT & DELETE BOARDS, NOTES & CACHED QUESTIONS -->
+    <section class="card" id="dataManagerCard">
+      <div class="card-header">
+        <div>
+          <h2>Data Manager — Boards, Notes &amp; Question Cache</h2>
+          <div class="hint-text" style="margin-top:2px;">Search, manually edit, export, or delete individual whiteboards, revision notes, and cached problem views.</div>
+        </div>
+      </div>
+
+      <div class="dm-tabs" role="tablist">
+        <button type="button" id="dmTabBoards" class="dm-tab active" data-tab="boards" role="tab" aria-selected="true">
+          Boards <span id="dmCountBoards" class="dm-badge">0</span>
+        </button>
+        <button type="button" id="dmTabNotes" class="dm-tab" data-tab="notes" role="tab" aria-selected="false">
+          Notes <span id="dmCountNotes" class="dm-badge">0</span>
+        </button>
+        <button type="button" id="dmTabCache" class="dm-tab" data-tab="cache" role="tab" aria-selected="false">
+          Question Cache <span id="dmCountCache" class="dm-badge">0</span>
+        </button>
+      </div>
+
+      <div class="dm-toolbar">
+        <input
+          type="search"
+          id="dmSearchInput"
+          class="input dm-search"
+          placeholder="Find by problem title, slug, pattern tag, mode, or language..."
+        />
+        <button type="button" id="dmAddNoteBtn" class="btn-secondary btn-sm" hidden>+ New Note</button>
+        <button type="button" id="dmClearTabBtn" class="btn-danger-ghost btn-sm">Clear Shown</button>
+      </div>
+
+      <div id="dmNewNoteWrap" class="dm-editor-box" hidden>
+        <div class="dm-editor-title">Add Note Manually</div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="dmNewSlug" class="field-label">Problem Slug (URL part)</label>
+            <input type="text" id="dmNewSlug" class="input" placeholder="e.g. two-sum" />
+          </div>
+          <div class="field">
+            <label for="dmNewTitle" class="field-label">Display Title</label>
+            <input type="text" id="dmNewTitle" class="input" placeholder="e.g. 1. Two Sum" />
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label">Pattern Tags</span>
+          <div id="dmNewTags" class="dm-tags-grid"></div>
+        </div>
+        <div class="field">
+          <label for="dmNewText" class="field-label">Intuition / Takeaway</label>
+          <textarea id="dmNewText" class="dm-textarea" rows="3" placeholder="Write your key observation, pattern, or edge case..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="dmSaveNewNoteBtn" class="btn-green btn-sm">Save Note</button>
+          <button type="button" id="dmCancelNewNoteBtn" class="btn-secondary btn-sm">Cancel</button>
+        </div>
+      </div>
+
+      <div id="dmStatus" class="status-msg" role="status" aria-live="polite"></div>
+      <div id="dmList" class="dm-list"></div>
+    </section>
+
+    <footer class="page-footer">
+      <span>LeetHelp v3.6.6 · Built by AvishekxD · <a href="https://ko-fi.com/avishekk_" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a></span>
+      <span>Independent tool · Not affiliated with LeetCode</span>
+    </footer>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

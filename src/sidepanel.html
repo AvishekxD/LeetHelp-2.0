@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" data-lc-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeetHelp</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="sp-shell">
+    <header class="sp-header">
+      <div class="sp-brand">
+        <img src="../icons/icon48.png" alt="LeetHelp" class="sp-icon" width="20" height="20" />
+        <span class="sp-title">LeetHelp</span>
+        <span class="sp-ver">v3.6.6</span>
+      </div>
+      <div class="sp-header-right">
+        <span id="keyBadge" class="sp-status">Checking...</span>
+        <button type="button" id="openOptionsBtn" class="sp-icon-btn" title="Open Settings">Settings</button>
+      </div>
+    </header>
+
+    <nav class="sp-tabbar sp-tabbar-4" role="tablist">
+      <button type="button" id="tabControlsBtn" class="sp-tab active" role="tab" aria-selected="true">Controls</button>
+      <button type="button" id="tabCoachBtn" class="sp-tab" role="tab" aria-selected="false">Coach</button>
+      <button type="button" id="tabNotesBtn" class="sp-tab" role="tab" aria-selected="false">
+        Notes <span id="notesCountBadge" class="sp-tab-count">0</span>
+      </button>
+      <button type="button" id="tabSheetsBtn" class="sp-tab" role="tab" aria-selected="false">Sheets</button>
+    </nav>
+
+    <!-- TAB 1: CONTROLS -->
+    <main id="viewControls" class="sp-main">
+      <section id="setupBanner" class="sp-card sp-setup-card" hidden>
+        <div class="sp-setup-copy">
+          <strong>Local Tools Ready · Add Key for AI Modes</strong>
+          <p>DSA Whiteboard, Complexity Decoder, Pacing Timer, Blind Mode, and Notes work offline right now. Add a free Google AI Studio key for Translation, ELI5, Dry-Run, Edge Cases, Hints, and Coach.</p>
+        </div>
+        <button type="button" id="setupBtn" class="sp-btn-green">Configure Free Key</button>
+      </section>
+
+      <section id="spStorageWarnCard" class="sp-card sp-warn-card" hidden>
+        <div class="sp-card-top">
+          <span class="sp-section-label sp-due-label">⚠ Storage Above 5 MB</span>
+          <span id="spStorageWarnBytes" class="sp-due-pill">5.0 MB / 10 MB</span>
+        </div>
+        <p class="sp-muted-sm">Clear old whiteboards or delete embedded board images (keeps your drawings &amp; notes) to keep saving reliably.</p>
+        <div class="sp-bigo-btn-row">
+          <button type="button" id="spDelBoardImgsBtn" class="sp-pill-btn">Delete Board Images</button>
+          <button type="button" id="spManageBoardsBtn" class="sp-pill-btn">Clear Boards ↗</button>
+        </div>
+      </section>
+
+      <section class="sp-card">
+        <div class="sp-card-top">
+          <span class="sp-section-label">Active Problem</span>
+          <span class="sp-kbd">Alt+L</span>
+        </div>
+
+        <div id="problemTitle" class="sp-problem-title">Checking active tab...</div>
+        <div id="problemMeta" class="sp-problem-meta">Open any problem on leetcode.com</div>
+
+        <div id="problemControls" class="sp-controls" hidden>
+          <div class="sp-mode-grid">
+            <button type="button" class="sp-mode-btn" data-mode="translate" id="btnTranslate">
+              <span class="sp-mode-name">Translate</span>
+              <span class="sp-mode-sub" id="btnTranslateSub">Hinglish</span>
+            </button>
+            <button type="button" class="sp-mode-btn" data-mode="eli5" id="btnEli5">
+              <span class="sp-mode-name">ELI5</span>
+              <span class="sp-mode-sub">Plain intuition</span>
+            </button>
+            <button type="button" class="sp-mode-btn" data-mode="dryrun" id="btnDryrun">
+              <span class="sp-mode-name">Dry-Run</span>
+              <span class="sp-mode-sub">Example trace</span>
+            </button>
+            <button type="button" class="sp-mode-btn" data-mode="hints" id="btnHints">
+              <span class="sp-mode-name">Hints</span>
+              <span class="sp-mode-sub">3 no-spoiler</span>
+            </button>
+            <button type="button" class="sp-mode-btn sp-mode-wide" data-mode="edgecases" id="btnEdgecases">
+              <span class="sp-mode-name">Edge Cases</span>
+              <span class="sp-mode-sub">4–5 constraint-valid boundary inputs with 1-click Copy</span>
+            </button>
+          </div>
+
+          <div class="sp-quick-row">
+            <button type="button" id="togglePageBtn" class="sp-pill-btn">Show on Page</button>
+            <button type="button" id="regenPageBtn" class="sp-pill-btn">↻ Refresh</button>
+          </div>
+
+          <button type="button" id="toggleBoardBtn" class="sp-pill-btn sp-board-btn">
+            <span id="toggleBoardLabel">Open DSA Whiteboard</span>
+            <span class="sp-kbd">Alt+B</span>
+          </button>
+        </div>
+
+        <div id="standbyBox" class="sp-standby" hidden>
+          <p class="sp-muted">Open any problem on <strong>leetcode.com/problems/</strong> to decode complexity, translate, dry-run, test edge cases, or log revision notes.</p>
+          <a href="https://leetcode.com/problemset/" target="_blank" rel="noopener noreferrer" class="sp-pill-btn sp-link-full">Open LeetCode Problemset ↗</a>
+        </div>
+
+        <div id="actionStatus" class="sp-inline-status" hidden></div>
+      </section>
+
+      <!-- Compact Interview Pacing Timer (Zero API) -->
+      <section class="sp-card">
+        <div class="sp-card-top">
+          <span class="sp-section-label">Interview Pacing Timer</span>
+          <div class="sp-timer-presets">
+            <button type="button" class="sp-mini-pill" data-mins="15" id="timer15">15m</button>
+            <button type="button" class="sp-mini-pill active" data-mins="25" id="timer25">25m</button>
+            <button type="button" class="sp-mini-pill" data-mins="40" id="timer40">40m</button>
+          </div>
+        </div>
+        <div class="sp-timer-row">
+          <div id="timerDisplay" class="sp-timer-clock">25:00</div>
+          <div class="sp-timer-actions">
+            <button type="button" id="timerStartBtn" class="sp-pill-btn sp-timer-primary">Start</button>
+            <button type="button" id="timerResetBtn" class="sp-pill-btn">Reset</button>
+            <button type="button" id="timerWrapUpBtn" class="sp-pill-btn sp-grab-btn" title="Generate Mock Interview Replay Scorecard & save to Note">Wrap Up</button>
+          </div>
+        </div>
+        <div id="timerNudge" class="sp-timer-nudge" hidden></div>
+
+        <div id="scorecardBox" class="sp-scorecard" hidden>
+          <div class="sp-card-top">
+            <span class="sp-section-label">Mock Interview Scorecard</span>
+            <button type="button" id="closeScorecardBtn" class="sp-text-btn">✕</button>
+          </div>
+          <div id="scorecardMetrics" class="sp-sc-grid"></div>
+          <div id="scorecardBoardLine" class="sp-muted-sm"></div>
+          <button type="button" id="saveScorecardBtn" class="sp-btn-green">Save Scorecard to Note</button>
+        </div>
+      </section>
+
+      <section id="complexityCard" class="sp-card" hidden>
+        <div class="sp-card-top">
+          <span class="sp-section-label">Complexity Decoder</span>
+          <span class="sp-sync-note">Zero-API Local</span>
+        </div>
+        <div id="compTarget" class="sp-comp-target"></div>
+        <div id="compConstraint" class="sp-comp-constraint"></div>
+        <div id="compNote" class="sp-muted-sm"></div>
+        <div id="compPatterns" class="sp-chip-row"></div>
+        <div id="overflowRadarBox" class="sp-overflow-box" hidden></div>
+      </section>
+
+      <!-- v3.6.1: 10-Second Pattern Recognition Warmup (Zero-API Local) -->
+      <section id="patternWarmupCard" class="sp-card" hidden>
+        <div class="sp-card-top">
+          <span class="sp-section-label">🎯 Pattern Warmup (10s)</span>
+          <div class="sp-inline-actions">
+            <span id="warmupScorePill" class="sp-sync-note">0/0</span>
+            <button type="button" id="warmupStartBtn" class="sp-mini-pill sp-grab-btn">Start Drill</button>
+          </div>
+        </div>
+        <div id="warmupIdleNote" class="sp-muted-sm">Test your pattern-spotting instinct in 10 seconds before touching the keyboard.</div>
+        <div id="warmupBody" class="sp-warmup-body" hidden>
+          <div class="sp-card-top">
+            <span class="sp-muted-sm">Which DSA pattern fits best?</span>
+            <span id="warmupClock" class="sp-quiz-clock">10s</span>
+          </div>
+          <div class="sp-progress-track"><div id="warmupBarFill" class="sp-progress-fill"></div></div>
+          <div id="warmupChoices" class="sp-warmup-grid"></div>
+          <div id="warmupResult" class="sp-warmup-result" hidden></div>
+        </div>
+      </section>
+
+      <!-- Personalized Pre-Submit Checklist (Top Personal Traps + Live Overflow) -->
+      <section class="sp-card">
+        <div class="sp-card-top">
+          <span class="sp-section-label">Pre-Submit Checklist</span>
+          <button type="button" id="preSubmitToggleBtn" class="sp-mini-pill sp-grab-btn">✓ Check Traps</button>
+        </div>
+        <div id="preSubmitBody" class="sp-presubmit-body" hidden>
+          <div id="preSubmitList" class="sp-presubmit-list"></div>
+          <div id="preSubmitReadyBadge" class="sp-presubmit-ready" hidden>All traps checked — Ready to Submit ✓</div>
+        </div>
+      </section>
+
+      <section class="sp-card">
+        <div class="sp-card-top">
+          <span class="sp-section-label">Study Tools</span>
+          <span class="sp-sync-note">Instant</span>
+        </div>
+
+        <label class="sp-toggle-row">
+          <span class="sp-toggle-copy">
+            <span class="sp-toggle-title">Interview / Blind Mode</span>
+            <span class="sp-toggle-desc">Hide Difficulty, Topics &amp; native Hint spoilers</span>
+          </span>
+          <input type="checkbox" id="toggleBlindMode" class="sp-switch" />
+        </label>
+
+        <label class="sp-toggle-row">
+          <span class="sp-toggle-copy">
+            <span class="sp-toggle-title">On-Page Translate Pill</span>
+            <span class="sp-toggle-desc">Show on-page language pill (Alt+L still works)</span>
+          </span>
+          <input type="checkbox" id="toggleTranslatePill" class="sp-switch" />
+        </label>
+
+        <label class="sp-toggle-row">
+          <span class="sp-toggle-copy">
+            <span class="sp-toggle-title">DSA Whiteboard Pill</span>
+            <span class="sp-toggle-desc">Show on-page Board pill (Alt+B still works)</span>
+          </span>
+          <input type="checkbox" id="toggleBoardPill" class="sp-switch" />
+        </label>
+
+        <label class="sp-toggle-row">
+          <span class="sp-toggle-copy">
+            <span class="sp-toggle-title">Complexity Decoder Pill</span>
+            <span class="sp-toggle-desc">Show local target Big-O badge beside Hints</span>
+          </span>
+          <input type="checkbox" id="toggleComplexity" class="sp-switch" />
+        </label>
+
+        <label class="sp-toggle-row">
+          <span class="sp-toggle-copy">
+            <span class="sp-toggle-title">Highlight-to-Explain</span>
+            <span class="sp-toggle-desc">Select any phrase in problem text to clarify</span>
+          </span>
+          <input type="checkbox" id="toggleHighlight" class="sp-switch" />
+        </label>
+      </section>
+
+      <section class="sp-card">
+        <div class="sp-card-top">
+          <span class="sp-section-label">Preferences</span>
+          <span class="sp-sync-note">Live Sync</span>
+        </div>
+
+        <div class="sp-field">
+          <label for="languageSelect" class="sp-label">Language Blend</label>
+          <select id="languageSelect" class="sp-select"></select>
+        </div>
+
+        <div class="sp-field">
+          <label for="modelSelect" class="sp-label">Gemini Model</label>
+          <select id="modelSelect" class="sp-select"></select>
+        </div>
+
+        <div class="sp-field">
+          <label for="toneSelect" class="sp-label">Mentor Tone Preset</label>
+          <select id="toneSelect" class="sp-select"></select>
+        </div>
+
+        <div class="sp-field sp-field-inline">
+          <span class="sp-label">Description Layout</span>
+          <div class="sp-seg" role="group" aria-label="Description Layout">
+            <button type="button" id="dispReplace" class="sp-seg-btn" data-display="replace">Replace</button>
+            <button type="button" id="dispBelow" class="sp-seg-btn" data-display="below">Below</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="sp-card">
+        <div class="sp-card-top">
+          <span class="sp-section-label">Local Cache</span>
+          <button type="button" id="clearCacheBtn" class="sp-text-btn">Clear</button>
+        </div>
+        <div id="cacheText" class="sp-cache-label">0 / 500 cached problem views</div>
+        <div class="sp-progress-track">
+          <div id="cacheFill" class="sp-progress-fill"></div>
+        </div>
+        <p class="sp-muted-sm">Stored locally for 30 days. Auto-falls back to 3.5 Flash-Lite on 429 rate limits.</p>
+      </section>
+    </main>
+
+    <!-- TAB 2: SOCRATIC COACH ("CHECK MY APPROACH") -->
+    <main id="viewCoach" class="sp-main" hidden>
+      <section class="sp-card">
+        <div class="sp-card-top">
+          <span class="sp-section-label">Check My Approach</span>
+          <span class="sp-sync-note">No Spoilers</span>
+        </div>
+
+        <div id="coachProblemTitle" class="sp-problem-title">No active LeetCode problem</div>
+        <p class="sp-muted-sm">Paste your code or rough idea to get a 3–4 sentence nudge pointing out the exact flaw or edge case—without spoiling the full solution.</p>
+
+        <div id="coachFormWrap" class="sp-coach-form" hidden>
+          <div class="sp-issue-row" id="coachIssueRow">
+            <button type="button" class="sp-tag-btn selected" data-issue="Wrong Answer">Wrong Answer</button>
+            <button type="button" class="sp-tag-btn" data-issue="TLE / Too Slow">TLE / Slow</button>
+            <button type="button" class="sp-tag-btn" data-issue="Runtime Error">Runtime Error</button>
+            <button type="button" class="sp-tag-btn" data-issue="Stuck on Logic">Logic Stuck</button>
+          </div>
+
+          <div class="sp-card-top">
+            <span class="sp-muted-sm">Your Code / Approach</span>
+            <button type="button" id="coachGrabCodeBtn" class="sp-mini-pill sp-grab-btn" title="Auto-pull code directly from LeetCode's Monaco editor">⬇ Grab Editor Code</button>
+          </div>
+          <textarea
+            id="coachAttemptInput"
+            class="sp-textarea sp-code-area"
+            rows="6"
+            placeholder="Click 'Grab Editor Code' above or paste your code / approach..."
+          ></textarea>
+
+          <input
+            type="text"
+            id="coachFailingInput"
+            class="sp-input"
+            placeholder="Optional: failing test input or error message"
+          />
+
+          <div class="sp-quick-row">
+            <button type="button" id="coachRunBtn" class="sp-btn-green">Get Socratic Nudge</button>
+            <button type="button" id="coachClearBtn" class="sp-pill-btn">Clear</button>
+          </div>
+
+          <div class="sp-bigo-btn-row">
+            <button type="button" id="coachDiffBtn" class="sp-pill-btn sp-grab-btn" title="Pinpoint the exact iteration where your code diverges from the expected invariant (no spoilers)">⇄ Diff vs. Brute Force</button>
+            <button type="button" id="coachBigOLocalBtn" class="sp-pill-btn">⚡ Check Big-O (Local)</button>
+          </div>
+          <button type="button" id="coachBigOAiBtn" class="sp-pill-btn">✦ Verify Big-O (AI)</button>
+        </div>
+
+        <p id="coachStandbyMsg" class="sp-muted" hidden>Open a problem on <strong>leetcode.com/problems/</strong> so the Coach can read the problem constraints automatically.</p>
+      </section>
+
+      <section id="coachBigOCard" class="sp-card" hidden>
+        <div class="sp-card-top">
+          <span class="sp-section-label">Complexity Self-Check</span>
+          <span id="coachBigOModeBadge" class="sp-sync-note">Zero-API Local</span>
+        </div>
+        <div class="sp-bigo-metrics">
+          <div class="sp-bigo-pill"><span>Time</span><strong id="coachEstTime">—</strong></div>
+          <div class="sp-bigo-pill"><span>Space</span><strong id="coachEstSpace">—</strong></div>
+        </div>
+        <div id="coachBigOVerdict" class="sp-bigo-verdict"></div>
+        <div id="coachBigOSignals" class="sp-chip-row"></div>
+      </section>
+
+      <section id="coachDiffCard" class="sp-card sp-diff-card" hidden>
+        <div class="sp-card-top">
+          <span class="sp-section-label">Divergence Dry-Run</span>
+          <span id="coachDiffBadge" class="sp-sync-note">No Spoilers</span>
+        </div>
+        <div id="coachDiffStep" class="sp-diff-step"></div>
+        <div class="sp-diff-grid">
+          <div class="sp-diff-box is-exp"><span>Expected Invariant</span><strong id="coachDiffExpected">—</strong></div>
+          <div class="sp-diff-box is-act"><span>Your Code State</span><strong id="coachDiffActual">—</strong></div>
+        </div>
+        <div id="coachDiffWhy" class="sp-coach-answer"></div>
+        <div id="coachDiffQ" class="sp-diff-q"></div>
+        <button type="button" id="coachDiffToBoardBtn" class="sp-btn-green">↗ Load Divergence on Whiteboard</button>
+      </section>
+
+      <section id="coachOutputCard" class="sp-card" hidden>
+        <div class="sp-card-top">
+          <span class="sp-section-label">Coach Feedback</span>
+          <span id="coachMetaBadge" class="sp-sync-note"></span>
+        </div>
+        <div id="coachOutputBody" class="sp-coach-answer"></div>
+      </section>
+    </main>
+
+    <!-- TAB 3: NOTES & SPACED-REPETITION QUEUE -->
+    <main id="viewNotes" class="sp-main" hidden>
+      <section class="sp-card sp-streak-card">
+        <div class="sp-card-top">
+          <span class="sp-section-label">Revision Streak</span>
+          <span id="streakBadge" class="sp-streak-pill">0d streak</span>
+        </div>
+        <div class="sp-streak-row">
+          <div class="sp-streak-nums">
+            <strong id="todayReviewCount">0</strong>
+            <span>reviewed today</span>
+          </div>
+          <div id="streakHeatmap" class="sp-heatmap" aria-label="Last 7 days activity"></div>
+        </div>
+        <button type="button" id="nextDueBtn" class="sp-pill-btn sp-next-due-btn" hidden>Next Due Problem →</button>
+      </section>
+
+      <section id="weakRadarCard" class="sp-card" hidden>
+        <div class="sp-card-top">
+          <span class="sp-section-label">Weak-Pattern Radar</span>
+          <span id="radarSummaryLabel" class="sp-sync-note">Lowest mastery first</span>
+        </div>
+        <div id="weakPatternBars" class="sp-radar-bars"></div>
+        <div id="topMistakesWrap" class="sp-mistakes-summary" hidden>
+          <span class="sp-sr-label">Top Recurring Bug Traps</span>
+          <div id="topMistakesChips" class="sp-chip-row"></div>
+        </div>
+      </section>
+
+      <section id="dueReviewCard" class="sp-card sp-due-card" hidden>
+        <div class="sp-card-top">
+          <span class="sp-section-label sp-due-label">Due for Review</span>
+          <div class="sp-inline-actions">
+            <button type="button" id="quizModeToggleBtn" class="sp-mini-pill sp-grab-btn" title="30-second active recall quiz — hides notes until you click Reveal">🧠 Quiz Me</button>
+            <span id="dueCountPill" class="sp-due-pill">0 due</span>
+          </div>
+        </div>
+
+        <div id="coldRecallBox" class="sp-quiz-box" hidden>
+          <div class="sp-card-top">
+            <span id="quizCounter" class="sp-sync-note">Card 1 / 1</span>
+            <span id="quizClock" class="sp-quiz-clock">30s</span>
+          </div>
+          <div class="sp-progress-track"><div id="quizProgressFill" class="sp-progress-fill"></div></div>
+          <div id="quizTitle" class="sp-problem-title"></div>
+          <div id="quizPrompt" class="sp-muted-sm">Cold Recall: What pattern, key invariant, and Time/Space complexity solve this?</div>
+          <div id="quizAnswerBox" class="sp-quiz-answer" hidden>
+            <div id="quizTagsRow" class="sp-chip-row"></div>
+            <div id="quizNoteText" class="sp-quiz-note"></div>
+          </div>
+          <button type="button" id="quizRevealBtn" class="sp-btn-green">Reveal Answer</button>
+          <div id="quizRateRow" class="sp-sr-grid" hidden></div>
+        </div>
+
+        <div id="dueList" class="sp-notes-list"></div>
+      </section>
+
+      <section id="activeNoteCard" class="sp-card">
+        <div class="sp-card-top">
+          <span class="sp-section-label">Intuition Scratchpad</span>
+          <span id="noteSaveState" class="sp-sync-note">Local Only</span>
+        </div>
+
+        <div id="noteProblemTitle" class="sp-problem-title">Open a LeetCode problem</div>
+
+        <div id="noteEditorWrap" class="sp-note-editor" hidden>
+          <div id="patternTagsWrap" class="sp-pattern-grid"></div>
+          <div class="sp-mistake-box">
+            <span class="sp-sr-label">Mistake Post-Mortem (Optional)</span>
+            <div id="mistakeTagsWrap" class="sp-pattern-grid"></div>
+          </div>
+          <textarea
+            id="noteTextarea"
+            class="sp-textarea"
+            rows="4"
+            placeholder="Jot down your key observation, pattern, or edge case (auto-saves locally)..."
+          ></textarea>
+
+          <div class="sp-sr-box">
+            <div class="sp-card-top">
+              <span class="sp-sr-label">Schedule Revision (Spaced Repetition)</span>
+              <span id="noteNextReviewLabel" class="sp-sync-note">Not scheduled</span>
+            </div>
+            <div id="confidenceRow" class="sp-sr-grid"></div>
+          </div>
+
+          <div class="sp-note-actions">
+            <button type="button" id="copyDiscussMdBtn" class="sp-mini-pill sp-grab-btn" title="Copy Note + Big-O + Whiteboard Summary + Code as LeetCode Discuss Markdown">📋 Copy Discuss MD</button>
+            <button type="button" id="deleteNoteBtn" class="sp-text-btn sp-text-danger">Clear Note</button>
+          </div>
+        </div>
+
+        <p id="noteStandbyMsg" class="sp-muted" hidden>Open any problem on <strong>leetcode.com/problems/</strong> to write a takeaway note and schedule spaced repetition.</p>
+      </section>
+
+      <section class="sp-card">
+        <div class="sp-card-top">
+          <span class="sp-section-label">Saved Notes</span>
+          <div class="sp-inline-actions">
+            <span id="savedNotesTotal" class="sp-sync-note">0 saved</span>
+            <button type="button" id="notesBackupBtn" class="sp-text-btn">Backup ↗</button>
+          </div>
+        </div>
+        <input
+          type="search"
+          id="notesSearchInput"
+          class="sp-input"
+          placeholder="Filter by problem or pattern..."
+        />
+        <div id="notesList" class="sp-notes-list"></div>
+      </section>
+    </main>
+
+    <!-- TAB 4: OFFLINE DSA CHEAT-SHEETS -->
+    <main id="viewSheets" class="sp-main" hidden>
+      <section class="sp-card">
+        <div class="sp-card-top">
+          <span class="sp-section-label">DSA Quick Reference</span>
+          <button type="button" id="toggleNewSheetBtn" class="sp-mini-pill sp-grab-btn">+ Add Sheet</button>
+        </div>
+
+        <div id="newSheetForm" class="sp-new-sheet-form" hidden>
+          <div class="sp-quick-row">
+            <input type="text" id="newSheetTitle" class="sp-input" maxlength="72" placeholder="Template title (e.g. C++ Segment Tree)" />
+            <select id="newSheetCat" class="sp-select sp-cat-select">
+              <option value="Custom">Custom</option>
+              <option value="Templates">Templates</option>
+              <option value="Formulas">Formulas</option>
+              <option value="Trees/DP">Trees/DP</option>
+              <option value="Graphs">Graphs</option>
+              <option value="Bits">Bits</option>
+            </select>
+          </div>
+          <textarea id="newSheetCode" class="sp-textarea sp-code-area" rows="5" placeholder="Paste your personal C++ / Python / Java / JS template or formula..."></textarea>
+          <div class="sp-quick-row">
+            <button type="button" id="saveNewSheetBtn" class="sp-btn-green">Save Custom Sheet</button>
+            <button type="button" id="cancelNewSheetBtn" class="sp-pill-btn">Cancel</button>
+          </div>
+        </div>
+
+        <input
+          type="search"
+          id="sheetsSearchInput"
+          class="sp-input"
+          placeholder="Search Big-O, formulas, BFS, binary search, custom..."
+        />
+        <div id="sheetsCatRow" class="sp-issue-row">
+          <button type="button" class="sp-tag-btn selected" data-cat="All">All</button>
+          <button type="button" class="sp-tag-btn" data-cat="Custom">Custom</button>
+          <button type="button" class="sp-tag-btn" data-cat="Big-O">Big-O</button>
+          <button type="button" class="sp-tag-btn" data-cat="Formulas">Formulas</button>
+          <button type="button" class="sp-tag-btn" data-cat="Templates">Templates</button>
+          <button type="button" class="sp-tag-btn" data-cat="Trees/DP">Trees/DP</button>
+          <button type="button" class="sp-tag-btn" data-cat="Graphs">Graphs</button>
+          <button type="button" class="sp-tag-btn" data-cat="Bits">Bits</button>
+        </div>
+      </section>
+
+      <div id="sheetsList" class="sp-sheets-list"></div>
+    </main>
+
+    <footer class="sp-footer">
+      <a id="kofiLink" href="https://ko-fi.com/avishekk_" target="_blank" rel="noopener noreferrer" class="sp-text-btn sp-kofi-btn" title="Optional voluntary support">Support on Ko-fi</a>
+      <div class="sp-footer-links">
+        <button type="button" id="footerOptionsBtn" class="sp-text-btn">Settings</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
