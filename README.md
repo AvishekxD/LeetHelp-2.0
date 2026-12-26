@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/promo-marquee-1400x560.png" alt="LeetHelp v3.6.6 — Native LeetCode Translator, DSA Whiteboard & Coach" width="100%" />
+  <img src="assets/promo-marquee-1400x560.png" alt="LeetHelp 2.0 (v3.6.6) — Native LeetCode Study & DSA Whiteboard" width="80%" />
 </p>
 
-<h1 align="center">LeetHelp v3.6.6</h1>
+<h1 align="center">LeetHelp 2.0 (v3.6.6)</h1>
 
 <p align="center">
   <strong>Understand, visualize, debug, and retain LeetCode problems faster — seamlessly blended into LeetCode's native Dark &amp; Light UI.</strong><br />
@@ -13,17 +13,32 @@
 
 ## Showcase
 
+### 1. Native LeetCode Translation (35 Blends) & Complexity Radar
 <p align="center">
-  <img src="assets/screenshot-1-translate-radar.png" alt="35 Language Blends & Complexity/Overflow Radar" width="100%" />
+  <img src="assets/screenshot-1-native-translation.png" alt="35 Language Blends & Complexity Radar in Native LeetCode UI" width="80%" />
 </p>
 
+### 2. DSA Whiteboard Pro — 3-Column Visual Code Trace (`Alt+B`)
 <p align="center">
-  <img src="assets/screenshot-2-dsa-whiteboard.png" alt="Interactive DSA Whiteboard Pro" width="100%" />
+  <img src="assets/screenshot-2-whiteboard-trace.png" alt="DSA Whiteboard Pro — 3-Column Locked Visual Code Trace" width="80%" />
 </p>
 
+### 3. Zero-API Offline JS Debugger & Code → Visual Trace
 <p align="center">
-  <img src="assets/screenshot-3-coach-radar.png" alt="Socratic Diff Dry-Run, Weak-Pattern Radar & Cold Recall Quiz" width="100%" />
+  <img src="assets/screenshot-3-offline-debugger.png" alt="Code to Visual Trace & Offline JS Step-Debugger" width="80%" />
 </p>
+
+### 4. Mermaid Diagrams, Handwritten Notes & Interactive Minimap
+<p align="center">
+  <img src="assets/screenshot-4-mermaid-minimap.png" alt="Offline Mermaid to Editable Objects, Minimap & Graph Steppers" width="80%" />
+</p>
+
+### 5. Chrome Side Panel — Timer, Socratic Coach & 23 Offline Cheat-Sheets
+<p align="center">
+  <img src="assets/screenshot-5-sidepanel-sheets.png" alt="Native Chrome Side Panel — Controls, Timer & Offline Cheat-Sheets" width="80%" />
+</p>
+
+---
 
 ## Key Highlights
 
@@ -41,7 +56,7 @@
 
 ## Install Locally (Chrome Developer Mode)
 
-1. Download and extract `leethelp-v3.6.6.zip` from the [Releases](https://github.com/AvishekxD/LeetHelp-2.0/releases) page (or clone this repo).
+1. Download and extract `leethelp-v3.6.6-chrome-web-store.zip` from the [Releases](https://github.com/AvishekxD/LeetHelp-2.0/releases) page (or clone this repo).
 2. Open `chrome://extensions` in Chrome and enable **Developer mode**.
 3. Click **Load unpacked** and select the folder containing `manifest.json`.
 4. Open any problem on `https://leetcode.com/problems/*`, hard-refresh once (`Ctrl+Shift+R`), and click the **LeetHelp** toolbar icon to open the Side Panel.
@@ -51,7 +66,7 @@
 ```text
 ├── manifest.json          # Chrome Manifest V3 configuration (storage + sidePanel)
 ├── icons/                 # Extension icons (16, 48, 128 px)
-├── assets/                # Chrome Web Store & README promo graphics
+├── assets/                # Chrome Web Store & README showcase graphics
 └── src/
     ├── background.js      # MV3 service worker: Gemini API, AbortController, fallback & cache
     ├── shared.js          # Model catalog, 35 languages, complexity/overflow radar & cheat-sheets
@@ -63,13 +78,9 @@
     └── options.html/css/js    # Settings, BYOK key validator, Quota Meter & Data Manager
 ```
 
-## What's New in v3.6.6
+## Changelog
 
-- **Native LeetCode Problem Formatting:** Restored Tailwind-proof bullet lists & numbered lists, left-bar `.example-block` containers, monospace `Input:`/`Output:` styling, clean `<code>`/`<sup>` spacing, and left-bar ELI5 walkthroughs.
-- **Gemini Helium & Smarter Fallback:** Upgraded advanced tier to `gemini-helium` (with automatic migration from `gemini-4-hydrogen`), tuned `thinkingLevel: "LOW"` for faster responses, retried once on `503` before fallback, and surfaced explicit fallback reasons (`503 Busy`, `429 Quota`, `Timeout`) in UI badges.
-- **API & Loop Hardening:** Added per-tab `AbortController` request cancellation, model-scoped caching, strict thinking-token filtering, truncation cache guards, `Retry-After` backoff, visibility-aware multi-tab syncing, iterative Douglas-Peucker auto-shape recognition, and background-tab rAF/polling pauses.
-
-See [CHANGELOG.md](CHANGELOG.md) for full release history.
+See [CHANGELOG.md](CHANGELOG.md) for the complete release history from `v1.0.0` through `v3.6.6`.
 
 ## Privacy
 
